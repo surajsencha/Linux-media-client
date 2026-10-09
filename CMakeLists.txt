@@ -24,7 +24,11 @@ pkg_check_modules(GST REQUIRED IMPORTED_TARGET
 )
 
 # Build an executable named media-client from main.cpp.
-add_executable(media-client src/main.cpp)
+add_executable(media-client
+    src/main.cpp
+    src/options.cpp
+    src/pipeline_runner.cpp
+)
 
 # Link the executable with the GStreamer libraries found above.
 target_link_libraries(media-client PRIVATE PkgConfig::GST)

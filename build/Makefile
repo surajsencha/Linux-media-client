@@ -153,6 +153,54 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/media-client.dir/build.make CMakeFiles/media-client.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/options.o: src/options.cpp.o
+.PHONY : src/options.o
+
+# target to build an object file
+src/options.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/media-client.dir/build.make CMakeFiles/media-client.dir/src/options.cpp.o
+.PHONY : src/options.cpp.o
+
+src/options.i: src/options.cpp.i
+.PHONY : src/options.i
+
+# target to preprocess a source file
+src/options.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/media-client.dir/build.make CMakeFiles/media-client.dir/src/options.cpp.i
+.PHONY : src/options.cpp.i
+
+src/options.s: src/options.cpp.s
+.PHONY : src/options.s
+
+# target to generate assembly for a file
+src/options.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/media-client.dir/build.make CMakeFiles/media-client.dir/src/options.cpp.s
+.PHONY : src/options.cpp.s
+
+src/pipeline_runner.o: src/pipeline_runner.cpp.o
+.PHONY : src/pipeline_runner.o
+
+# target to build an object file
+src/pipeline_runner.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/media-client.dir/build.make CMakeFiles/media-client.dir/src/pipeline_runner.cpp.o
+.PHONY : src/pipeline_runner.cpp.o
+
+src/pipeline_runner.i: src/pipeline_runner.cpp.i
+.PHONY : src/pipeline_runner.i
+
+# target to preprocess a source file
+src/pipeline_runner.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/media-client.dir/build.make CMakeFiles/media-client.dir/src/pipeline_runner.cpp.i
+.PHONY : src/pipeline_runner.cpp.i
+
+src/pipeline_runner.s: src/pipeline_runner.cpp.s
+.PHONY : src/pipeline_runner.s
+
+# target to generate assembly for a file
+src/pipeline_runner.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/media-client.dir/build.make CMakeFiles/media-client.dir/src/pipeline_runner.cpp.s
+.PHONY : src/pipeline_runner.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -165,6 +213,12 @@ help:
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/options.o"
+	@echo "... src/options.i"
+	@echo "... src/options.s"
+	@echo "... src/pipeline_runner.o"
+	@echo "... src/pipeline_runner.i"
+	@echo "... src/pipeline_runner.s"
 .PHONY : help
 
 

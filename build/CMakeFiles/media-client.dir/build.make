@@ -83,14 +83,46 @@ CMakeFiles/media-client.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/media-client.dir/src/main.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/sench/Desktop/Projects/linux-media-client/src/main.cpp -o CMakeFiles/media-client.dir/src/main.cpp.s
 
+CMakeFiles/media-client.dir/src/options.cpp.o: CMakeFiles/media-client.dir/flags.make
+CMakeFiles/media-client.dir/src/options.cpp.o: /mnt/c/Users/sench/Desktop/Projects/linux-media-client/src/options.cpp
+CMakeFiles/media-client.dir/src/options.cpp.o: CMakeFiles/media-client.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/sench/Desktop/Projects/linux-media-client/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/media-client.dir/src/options.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/media-client.dir/src/options.cpp.o -MF CMakeFiles/media-client.dir/src/options.cpp.o.d -o CMakeFiles/media-client.dir/src/options.cpp.o -c /mnt/c/Users/sench/Desktop/Projects/linux-media-client/src/options.cpp
+
+CMakeFiles/media-client.dir/src/options.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/media-client.dir/src/options.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/sench/Desktop/Projects/linux-media-client/src/options.cpp > CMakeFiles/media-client.dir/src/options.cpp.i
+
+CMakeFiles/media-client.dir/src/options.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/media-client.dir/src/options.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/sench/Desktop/Projects/linux-media-client/src/options.cpp -o CMakeFiles/media-client.dir/src/options.cpp.s
+
+CMakeFiles/media-client.dir/src/pipeline_runner.cpp.o: CMakeFiles/media-client.dir/flags.make
+CMakeFiles/media-client.dir/src/pipeline_runner.cpp.o: /mnt/c/Users/sench/Desktop/Projects/linux-media-client/src/pipeline_runner.cpp
+CMakeFiles/media-client.dir/src/pipeline_runner.cpp.o: CMakeFiles/media-client.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/sench/Desktop/Projects/linux-media-client/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/media-client.dir/src/pipeline_runner.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/media-client.dir/src/pipeline_runner.cpp.o -MF CMakeFiles/media-client.dir/src/pipeline_runner.cpp.o.d -o CMakeFiles/media-client.dir/src/pipeline_runner.cpp.o -c /mnt/c/Users/sench/Desktop/Projects/linux-media-client/src/pipeline_runner.cpp
+
+CMakeFiles/media-client.dir/src/pipeline_runner.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/media-client.dir/src/pipeline_runner.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/sench/Desktop/Projects/linux-media-client/src/pipeline_runner.cpp > CMakeFiles/media-client.dir/src/pipeline_runner.cpp.i
+
+CMakeFiles/media-client.dir/src/pipeline_runner.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/media-client.dir/src/pipeline_runner.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/sench/Desktop/Projects/linux-media-client/src/pipeline_runner.cpp -o CMakeFiles/media-client.dir/src/pipeline_runner.cpp.s
+
 # Object files for target media-client
 media__client_OBJECTS = \
-"CMakeFiles/media-client.dir/src/main.cpp.o"
+"CMakeFiles/media-client.dir/src/main.cpp.o" \
+"CMakeFiles/media-client.dir/src/options.cpp.o" \
+"CMakeFiles/media-client.dir/src/pipeline_runner.cpp.o"
 
 # External object files for target media-client
 media__client_EXTERNAL_OBJECTS =
 
 media-client: CMakeFiles/media-client.dir/src/main.cpp.o
+media-client: CMakeFiles/media-client.dir/src/options.cpp.o
+media-client: CMakeFiles/media-client.dir/src/pipeline_runner.cpp.o
 media-client: CMakeFiles/media-client.dir/build.make
 media-client: /usr/lib/x86_64-linux-gnu/libgstapp-1.0.so
 media-client: /usr/lib/x86_64-linux-gnu/libgstpbutils-1.0.so
@@ -101,7 +133,7 @@ media-client: /usr/lib/x86_64-linux-gnu/libgstreamer-1.0.so
 media-client: /usr/lib/x86_64-linux-gnu/libgobject-2.0.so
 media-client: /usr/lib/x86_64-linux-gnu/libglib-2.0.so
 media-client: CMakeFiles/media-client.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/c/Users/sench/Desktop/Projects/linux-media-client/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable media-client"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/c/Users/sench/Desktop/Projects/linux-media-client/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX executable media-client"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/media-client.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

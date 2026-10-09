@@ -1,216 +1,80 @@
 #include <gst/gst.h>
+
 #include <iostream>
-#include <csignal>
-#include <chrono>
+#include <string>
 
-// Ctrl+C sets this flag.
-// sig_atomic_t is suitable for this simple signal-handler use.
-volatile std::sig_atomic_t stop_requested = 0;
+#include "options.hpp"
+#include "pipeline_runner.hpp"
+// Functions implemented later in this file.
+GstElement* build_sender(
+    const std::string& host,
+    int port,
+    int bitrate
+);
 
-// A signal handler should do very little.
-// Actual GStreamer shutdown happens in normal program code.
-void handle_signal(int) {
-    stop_requested = 1;
-}
+GstElement* build_receiver(int port);
 
-// Start, monitor, and stop any pipeline.
-//
-// Ownership rule:
-// This function borrows the pipeline.
-// The caller must unref the pipeline after this function returns.
-int run_pipeline(GstElement* pipeline) {
-    // Obtain a reference to the pipeline's message bus.
-    GstBus* bus = gst_element_get_bus(pipeline);
+int main(int argc, char* argv[]) {
 
-    // Request playback.
-    GstStateChangeReturn result =
-        gst_element_set_state(pipeline, GST_STATE_PLAYING);
+    Options options;
+    std::string command;
 
-    // Only FAILURE means startup failed immediately.
-    // ASYNC means the state transition is still happening.
-    if (result == GST_STATE_CHANGE_FAILURE) {
-        std::cerr << "Could not start pipeline\n";
+    // Read and validate command-line arguments.
+    int parse_result =
+        parse_options(argc, argv, options, command);
 
-        gst_element_set_state(pipeline, GST_STATE_NULL);
-        gst_object_unref(bus);
-
+    if (parse_result != 0) {
         return 1;
     }
 
-    // Track whether we have already sent an EOS request.
-    bool eos_sent = false;
-
-    // Track the final outcome.
-    int exit_code = 0;
-
-    // Store when graceful shutdown began.
-    // steady_clock measures elapsed time reliably.
-    std::chrono::steady_clock::time_point shutdown_started;
-
-    std::cout << "Pipeline running. Press Ctrl+C to stop.\n";
-
-    while (true) {
-        // If Ctrl+C was pressed, request graceful shutdown once.
-        if (stop_requested && !eos_sent) {
-            std::cout << "Requesting end of stream...\n";
-
-            // Send EOS through the pipeline.
-            // GStreamer takes ownership of the created event.
-            gboolean accepted = gst_element_send_event(
-                pipeline,
-                gst_event_new_eos()
-            );
-
-            if (!accepted) {
-                std::cerr << "Pipeline rejected the EOS request\n";
-                exit_code = 1;
-                break;
-            }
-
-            eos_sent = true;
-            shutdown_started = std::chrono::steady_clock::now();
-        }
-
-        // Wait up to 100 milliseconds for a relevant message.
-        // If nothing arrives, return nullptr and check again.
-        GstMessage* message = gst_bus_timed_pop_filtered(
-            bus,
-            100 * GST_MSECOND,
-            static_cast<GstMessageType>(
-                GST_MESSAGE_ERROR |
-                GST_MESSAGE_WARNING |
-                GST_MESSAGE_EOS
-            )
-        );
-
-        if (message) {
-            // Remember whether this message means we should finish.
-            bool finished = false;
-
-            switch (GST_MESSAGE_TYPE(message)) {
-                case GST_MESSAGE_ERROR: {
-                    GError* error = nullptr;
-                    gchar* debug = nullptr;
-
-                    // Extract the error details.
-                    gst_message_parse_error(message, &error, &debug);
-
-                    // Identify the element that reported the error.
-                    const gchar* source =
-                        GST_OBJECT_NAME(GST_MESSAGE_SRC(message));
-
-                    std::cerr << "Error from "
-                              << (source ? source : "unknown element")
-                              << ": "
-                              << (error ? error->message : "Unknown error")
-                              << '\n';
-
-                    if (debug) {
-                        std::cerr << "Details: " << debug << '\n';
-                    }
-
-                    if (error) {
-                        g_error_free(error);
-                    }
-
-                    g_free(debug);
-
-                    exit_code = 1;
-                    finished = true;
-                    break;
-                }
-
-                case GST_MESSAGE_WARNING: {
-                    GError* warning = nullptr;
-                    gchar* debug = nullptr;
-
-                    // Warnings are reported, but playback continues.
-                    gst_message_parse_warning(
-                        message, &warning, &debug
-                    );
-
-                    const gchar* source =
-                        GST_OBJECT_NAME(GST_MESSAGE_SRC(message));
-
-                    std::cerr << "Warning from "
-                              << (source ? source : "unknown element")
-                              << ": "
-                              << (warning ? warning->message
-                                          : "Unknown warning")
-                              << '\n';
-
-                    if (debug) {
-                        std::cerr << "Details: " << debug << '\n';
-                    }
-
-                    if (warning) {
-                        g_error_free(warning);
-                    }
-
-                    g_free(debug);
-                    break;
-                }
-
-                case GST_MESSAGE_EOS:
-                    // The pipeline has reached the end of stream.
-                    // This differs from merely accepting an EOS request.
-                    std::cout << "End of stream reached\n";
-                    finished = true;
-                    break;
-
-                default:
-                    break;
-            }
-
-            // Release every message after processing it.
-            gst_message_unref(message);
-
-            if (finished) {
-                break;
-            }
-        }
-
-        // After requesting EOS, allow five seconds for completion.
-        if (eos_sent) {
-            auto elapsed =
-                std::chrono::steady_clock::now() - shutdown_started;
-
-            if (elapsed >= std::chrono::seconds(5)) {
-                std::cerr
-                    << "EOS timed out; finalization is incomplete\n";
-
-                exit_code = 1;
-                break;
-            }
-        }
+    // Your parser has already printed help.
+    if (command == "--help") {
+        return 0;
     }
 
-    // Stop the pipeline whether it finished or encountered an error.
-    gst_element_set_state(pipeline, GST_STATE_NULL);
+    // Initialize GStreamer and Ctrl+C handling.
+    gst_init(&argc, &argv);
+    install_signal_handler();
 
-    // Release the bus reference obtained by this function.
-    gst_object_unref(bus);
+    // Will hold the pipeline selected by the command.
+    GstElement* pipeline = nullptr;
+
+    if (command == "send") {
+        // Generate video, encode it, and send RTP packets.
+        pipeline = build_sender(
+            options.host,
+            options.port,
+            options.bitrate
+        );
+    } else if (command == "receive") {
+        // Receive RTP packets, decode video, and display it.
+        pipeline = build_receiver(options.port);
+    } else {
+        std::cerr << "Expected send or receive\n";
+        return 1;
+    }
+
+    // Pipeline construction functions print their own errors.
+    if (!pipeline) {
+        return 1;
+    }
+
+    // Start, monitor, and stop the selected pipeline.
+    int exit_code = run_pipeline(pipeline);
+
+    // Release the pipeline after the runner stops it.
+    gst_object_unref(pipeline);
 
     return exit_code;
 }
 
-int main(int argc, char* argv[]) {
-    gst_init(&argc, &argv);
-
-    // Arrange for Ctrl+C to set our stop flag.
-    std::signal(SIGINT, handle_signal);
-
-    // Use a continuous live source to test Ctrl+C shutdown.
-    const char* description =
-        "videotestsrc is-live=true "
-        "! video/x-raw,framerate=30/1 "
-        "! videoconvert "
-        "! autovideosink";
-
+// Construct a pipeline and reject construction errors.
+GstElement* create_pipeline(const char* description) {
     GError* error = nullptr;
-    GstElement* pipeline = gst_parse_launch(description, &error);
 
-    // Reject incomplete or invalid pipeline construction.
+    GstElement* pipeline =
+        gst_parse_launch(description, &error);
+
     if (error || !pipeline) {
         std::cerr << "Pipeline creation failed: "
                   << (error ? error->message : "Unknown error")
@@ -224,14 +88,115 @@ int main(int argc, char* argv[]) {
             gst_object_unref(pipeline);
         }
 
-        return 1;
+        return nullptr;
     }
 
-    // Hand the pipeline to our reusable runner.
-    int exit_code = run_pipeline(pipeline);
+    return pipeline;
+}
 
-    // main owns the pipeline reference, so main releases it.
-    gst_object_unref(pipeline);
+// Generate test video, encode H.264, and send RTP over UDP.
+GstElement* build_sender(
+    const std::string& host,
+    int port,
+    int bitrate
+) {
+    const char* description =
+        "videotestsrc is-live=true "
+        "! video/x-raw,width=640,height=360,framerate=30/1 "
+        "! videoconvert "
+        "! x264enc name=encoder "
+        "tune=zerolatency speed-preset=ultrafast key-int-max=60 "
+        "! h264parse "
+        "! rtph264pay pt=96 config-interval=-1 mtu=1200 "
+        "! udpsink name=network_sink sync=false";
 
-    return exit_code;
+    GstElement* pipeline = create_pipeline(description);
+
+    if (!pipeline) {
+        return nullptr;
+    }
+
+    // Obtain references to the named elements.
+    GstElement* encoder =
+        gst_bin_get_by_name(GST_BIN(pipeline), "encoder");
+
+    GstElement* sink =
+        gst_bin_get_by_name(GST_BIN(pipeline), "network_sink");
+
+    if (!encoder || !sink) {
+        std::cerr << "Required sender elements were not found\n";
+
+        if (encoder) {
+            gst_object_unref(encoder);
+        }
+
+        if (sink) {
+            gst_object_unref(sink);
+        }
+
+        gst_object_unref(pipeline);
+        return nullptr;
+    }
+
+    // Apply settings supplied through command-line options.
+    g_object_set(
+        encoder,
+        "bitrate", static_cast<guint>(bitrate),
+        nullptr
+    );
+
+    g_object_set(
+        sink,
+        "host", host.c_str(),
+        "port", port,
+        nullptr
+    );
+
+    // Release lookup references; the pipeline keeps its elements.
+    gst_object_unref(encoder);
+    gst_object_unref(sink);
+
+    std::cout << "Sending video to "
+              << host << ':' << port << '\n';
+
+    return pipeline;
+}
+
+// Receive RTP, reconstruct H.264, decode, and display.
+GstElement* build_receiver(int port) {
+    const char* description =
+        "udpsrc name=network_source "
+        "! application/x-rtp,media=video,encoding-name=H264,"
+        "payload=96,clock-rate=90000 "
+        "! rtpjitterbuffer latency=100 "
+        "! rtph264depay "
+        "! h264parse "
+        "! avdec_h264 "
+        "! videoconvert "
+        "! autovideosink sync=false";
+
+    GstElement* pipeline = create_pipeline(description);
+
+    if (!pipeline) {
+        return nullptr;
+    }
+
+    GstElement* source =
+        gst_bin_get_by_name(GST_BIN(pipeline), "network_source");
+
+    if (!source) {
+        std::cerr << "UDP source was not found\n";
+        gst_object_unref(pipeline);
+        return nullptr;
+    }
+
+    // Configure the listening port.
+    g_object_set(source, "port", port, nullptr);
+
+    gst_object_unref(source);
+
+    std::cout << "Receiver configured for port " << port
+              << ". Waiting for incoming video.\n";
+
+    return pipeline;
 }

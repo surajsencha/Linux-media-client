@@ -1,6 +1,10 @@
 file(REMOVE_RECURSE
   "CMakeFiles/media-client.dir/src/main.cpp.o"
   "CMakeFiles/media-client.dir/src/main.cpp.o.d"
+  "CMakeFiles/media-client.dir/src/options.cpp.o"
+  "CMakeFiles/media-client.dir/src/options.cpp.o.d"
+  "CMakeFiles/media-client.dir/src/pipeline_runner.cpp.o"
+  "CMakeFiles/media-client.dir/src/pipeline_runner.cpp.o.d"
   "media-client"
   "media-client.pdb"
 )
