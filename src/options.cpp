@@ -13,6 +13,7 @@ void printHelp(const char *programName)
     std::cout << "  --host <host>          Set host (default: 127.0.0.1)\n";
     std::cout << "  --port <port>          Set port (default: 5004)\n";
     std::cout << "  --bitrate <kbit/s>     Set bitrate (default: 1000)\n";
+    std::cout << "  --record <path>        Save received video to MP4\n";
     std::cout << "  --help                 Show this help\n";
 }
 
@@ -141,10 +142,34 @@ int parse_options(
                 return 1;
             }
 
-
             if (options.bitrate <= 0)
             {
                 std::cerr << "Error: bitrate must be positive\n";
+                return 1;
+            }
+        }
+        else if (arg == "--record")
+        {
+            // Recording is supported only by the receiver.
+            if (command != "receive")
+            {
+                std::cerr << "Error: --record requires receive mode\n";
+                return 1;
+            }
+
+            if (i + 1 >= argc)
+            {
+                std::cerr << "Error: --record requires a path\n";
+                return 1;
+            }
+
+            options.record_path = argv[++i];
+
+            // Reject an empty path or another option used as its value.
+            if (options.record_path.empty() ||
+                options.record_path.rfind("--", 0) == 0)
+            {
+                std::cerr << "Error: invalid recording path\n";
                 return 1;
             }
         }

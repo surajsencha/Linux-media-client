@@ -11,6 +11,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/mnt/c/Users/sench/Desktop/Projects/linux-media-client/src/main.cpp" "CMakeFiles/media-client.dir/src/main.cpp.o" "gcc" "CMakeFiles/media-client.dir/src/main.cpp.o.d"
   "/mnt/c/Users/sench/Desktop/Projects/linux-media-client/src/options.cpp" "CMakeFiles/media-client.dir/src/options.cpp.o" "gcc" "CMakeFiles/media-client.dir/src/options.cpp.o.d"
   "/mnt/c/Users/sench/Desktop/Projects/linux-media-client/src/pipeline_runner.cpp" "CMakeFiles/media-client.dir/src/pipeline_runner.cpp.o" "gcc" "CMakeFiles/media-client.dir/src/pipeline_runner.cpp.o.d"
+  "/mnt/c/Users/sench/Desktop/Projects/linux-media-client/src/receiver.cpp" "CMakeFiles/media-client.dir/src/receiver.cpp.o" "gcc" "CMakeFiles/media-client.dir/src/receiver.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

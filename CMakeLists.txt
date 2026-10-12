@@ -28,6 +28,7 @@ add_executable(media-client
     src/main.cpp
     src/options.cpp
     src/pipeline_runner.cpp
+    src/receiver.cpp
 )
 
 # Link the executable with the GStreamer libraries found above.

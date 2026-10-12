@@ -81,12 +81,12 @@ clean: CMakeFiles/media-client.dir/clean
 CMakeFiles/media-client.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/media-client.dir/build.make CMakeFiles/media-client.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/media-client.dir/build.make CMakeFiles/media-client.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/c/Users/sench/Desktop/Projects/linux-media-client/build/CMakeFiles --progress-num=1,2,3,4 "Built target media-client"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/mnt/c/Users/sench/Desktop/Projects/linux-media-client/build/CMakeFiles --progress-num=1,2,3,4,5 "Built target media-client"
 .PHONY : CMakeFiles/media-client.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/media-client.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Users/sench/Desktop/Projects/linux-media-client/build/CMakeFiles 4
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Users/sench/Desktop/Projects/linux-media-client/build/CMakeFiles 5
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/media-client.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Users/sench/Desktop/Projects/linux-media-client/build/CMakeFiles 0
 .PHONY : CMakeFiles/media-client.dir/rule

@@ -9,6 +9,7 @@ struct Options {
     int height = 360;
     int fps = 30;
     int bitrate = 1000;
+    std::string record_path;
 };
 
 void printHelp(const char* programName);
@@ -18,4 +19,5 @@ int parse_options(
     char* argv[],
     Options& options,
     std::string& command
+    
 );

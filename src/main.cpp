@@ -1,5 +1,5 @@
 #include <gst/gst.h>
-
+#include "receiver.hpp"
 #include <iostream>
 #include <string>
 
@@ -12,7 +12,7 @@ GstElement* build_sender(
     int bitrate
 );
 
-GstElement* build_receiver(int port);
+
 
 int main(int argc, char* argv[]) {
 
@@ -48,7 +48,9 @@ int main(int argc, char* argv[]) {
         );
     } else if (command == "receive") {
         // Receive RTP packets, decode video, and display it.
-        pipeline = build_receiver(options.port);
+        pipeline = build_receiver(options.port,
+            options.record_path
+        );
     } else {
         std::cerr << "Expected send or receive\n";
         return 1;
@@ -102,7 +104,7 @@ GstElement* build_sender(
 ) {
     const char* description =
         "videotestsrc is-live=true "
-        "! video/x-raw,width=640,height=360,framerate=30/1 "
+        "! video/x-raw,width=512,height=512,framerate=30/1 "
         "! videoconvert "
         "! x264enc name=encoder "
         "tune=zerolatency speed-preset=ultrafast key-int-max=60 "
@@ -162,41 +164,3 @@ GstElement* build_sender(
     return pipeline;
 }
 
-// Receive RTP, reconstruct H.264, decode, and display.
-GstElement* build_receiver(int port) {
-    const char* description =
-        "udpsrc name=network_source "
-        "! application/x-rtp,media=video,encoding-name=H264,"
-        "payload=96,clock-rate=90000 "
-        "! rtpjitterbuffer latency=100 "
-        "! rtph264depay "
-        "! h264parse "
-        "! avdec_h264 "
-        "! videoconvert "
-        "! autovideosink sync=false";
-
-    GstElement* pipeline = create_pipeline(description);
-
-    if (!pipeline) {
-        return nullptr;
-    }
-
-    GstElement* source =
-        gst_bin_get_by_name(GST_BIN(pipeline), "network_source");
-
-    if (!source) {
-        std::cerr << "UDP source was not found\n";
-        gst_object_unref(pipeline);
-        return nullptr;
-    }
-
-    // Configure the listening port.
-    g_object_set(source, "port", port, nullptr);
-
-    gst_object_unref(source);
-
-    std::cout << "Receiver configured for port " << port
-              << ". Waiting for incoming video.\n";
-
-    return pipeline;
-}

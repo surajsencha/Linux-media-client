@@ -201,6 +201,30 @@ src/pipeline_runner.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/media-client.dir/build.make CMakeFiles/media-client.dir/src/pipeline_runner.cpp.s
 .PHONY : src/pipeline_runner.cpp.s
 
+src/receiver.o: src/receiver.cpp.o
+.PHONY : src/receiver.o
+
+# target to build an object file
+src/receiver.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/media-client.dir/build.make CMakeFiles/media-client.dir/src/receiver.cpp.o
+.PHONY : src/receiver.cpp.o
+
+src/receiver.i: src/receiver.cpp.i
+.PHONY : src/receiver.i
+
+# target to preprocess a source file
+src/receiver.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/media-client.dir/build.make CMakeFiles/media-client.dir/src/receiver.cpp.i
+.PHONY : src/receiver.cpp.i
+
+src/receiver.s: src/receiver.cpp.s
+.PHONY : src/receiver.s
+
+# target to generate assembly for a file
+src/receiver.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/media-client.dir/build.make CMakeFiles/media-client.dir/src/receiver.cpp.s
+.PHONY : src/receiver.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -219,6 +243,9 @@ help:
 	@echo "... src/pipeline_runner.o"
 	@echo "... src/pipeline_runner.i"
 	@echo "... src/pipeline_runner.s"
+	@echo "... src/receiver.o"
+	@echo "... src/receiver.i"
+	@echo "... src/receiver.s"
 .PHONY : help
 
 
